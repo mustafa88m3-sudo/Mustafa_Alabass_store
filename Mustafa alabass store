@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>متجر مصطفى العباس</title>
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --gray-accent: #2c2c2c;
+            --text-color: #e0e0e0;
+            --gold: #d4af37;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: radial-gradient(circle at 2px 2px, var(--gray-accent) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        header {
+            background-color: var(--gray-accent);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        h1 { margin: 0; letter-spacing: 2px; }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #1e1e1e, #252525);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--gold);
+            transform: rotate(45deg);
+            opacity: 0.3;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+
+        .product-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        button {
+            background-color: var(--gold);
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8em;
+            color: #777;
+        }
+
+        /* تجاوُب للجوال */
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>متجر مصطفى العباس</h1>
+    <p>لأحدث التقنيات الإلكترونية</p>
+</header>
+
+<div class="container">
+    <div class="product-card">
+        <img src="https://via.placeholder.com/100?text=📱" alt="هاتف ذكي" class="product-image">
+        <h3>هاتف ذكي برو</h3>
+        <p>أحدث إصدار بمعالج خارق وشاشة OLED.</p>
+        <p class="price">3500 ر.س</p>
+        <button onclick="addToCart('هاتف ذكي برو')">إضافة للسلة</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://via.placeholder.com/100?text=⌚" alt="ساعة ذكية" class="product-image">
+        <h3>ساعة ذكية S7</h3>
+        <p>مقاومة للماء وتدعم تتبع المؤشرات الصحية.</p>
+        <p class="price">1200 ر.س</p>
+        <button onclick="addToCart('ساعة ذكية S7')">إضافة للسلة</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://via.placeholder.com/100?text=🎧" alt="سماعة لاسلكية" class="product-image">
+        <h3>سماعة لاسلكية</h3>
+        <p>عزل ضوضاء فائق ونقاء صوت استثنائي.</p>
+        <p class="price">850 ر.س</p>
+        <button onclick="addToCart('سماعة لاسلكية')">إضافة للسلة</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://via.placeholder.com/100?text=💻" alt="لابتوب" class="product-image">
+        <h3>لابتوب الأداء العالي</h3>
+        <p>مناسب للأعمال الثقيلة والألعاب الحديثة.</p>
+        <p class="price">5500 ر.س</p>
+        <button onclick="addToCart('لابتوب الأداء العالي')">إضافة للسلة</button>
+    </div>
+</div>
+
+<footer>
+    جميع الحقوق محفوظة لمتجر مصطفى العباس &copy; 2026
+</footer>
+
+<script>
+function addToCart(productName) {
+    alert(productName + " تمت إضافته للسلة!");
+}
+</script>
+
+</body>
+</html>
